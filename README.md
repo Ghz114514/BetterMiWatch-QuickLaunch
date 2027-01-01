@@ -37,6 +37,10 @@
 
 项目从 BetterMiWatch 原联合仓库分出，原有历史和发行仍保留。
 
+## 感谢
+
+感谢 [LSPosed](https://github.com/LSPosed/LSPosed) 与 [libxposed API](https://github.com/libxposed/api) 提供的框架和编译接口，以及 [BetterMiWatch 主项目](https://github.com/Ghz114514/BetterMiWatch#感谢) 中的其他应用、工具和设计参考。
+
 ## 关于
 
 作者：一千兆赫（Vibe Coding / AI 辅助开发）
