@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="com.xiaomi.miwear.settings"/></queries>
+    <application>
+        <!-- Modern API 102 registration lives in META-INF/xposed; scope is only Settings. -->
+        <!-- The host must already have this permission. Quick Launch does not request it. -->
+        <activity android:name=".QuickReviewActivity"
+            android:theme="@style/Theme.Quick.Settings"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS"
+            android:noHistory="true" android:excludeFromRecents="true"
+            android:allowTaskReparenting="false" android:exported="true"/>
+    </application>
+</manifest>

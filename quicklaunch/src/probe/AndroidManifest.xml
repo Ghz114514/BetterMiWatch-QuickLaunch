@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.xiaomi.miwear.home"/>
+    </queries>
+    <application>
+        <!-- Require launchers to hold this OEM signature permission. We never request it. -->
+        <activity android:name=".QuickEntryActivity"
+            android:permission="com.xiaomi.miwear.home.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    </application>
+</manifest>

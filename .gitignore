@@ -1,0 +1,53 @@
+# Gradle, Kotlin, Android Studio, generated files
+.gradle/
+.kotlin/
+.idea/
+**/build/
+*.iml
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+
+# Local tools, caches, backups and release bundles
+/.buildenv/
+/.recovery/
+/output/
+/build-cache/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.zip
+*.tar.gz
+
+# Signing keys and local credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.pk8
+*.key
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+
+# Local research files and private visual references
+/assets/ref-*
+/0[1-9]-*.md
+/logcat*.txt
+/bugreport*
+
+*.dex
+*.img
+*.apex
+*.capex
+*.aar

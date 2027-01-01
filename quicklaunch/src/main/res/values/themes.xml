@@ -1,0 +1,22 @@
+<resources>
+    <style name="Theme.Quick" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#08090D</item>
+        <item name="android:colorAccent">#67DCCE</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="Theme.Quick.Settings">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:colorAccent">#4788FF</item>
+    </style>
+    <style name="Theme.Quick.Panel">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

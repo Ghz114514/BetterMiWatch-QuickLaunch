@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <permission android:name="${applicationId}.permission.REVIEW_TEST" android:protectionLevel="signature"/>
+    <queries><package android:name="com.ghzzz.bmw.hostfixture"/></queries>
+    <application android:testOnly="true" android:label="Quick Lab" tools:replace="android:label">
+        <activity android:name=".QuickReviewActivity"
+            android:theme="@style/Theme.Quick.Settings"
+            android:permission="${applicationId}.permission.REVIEW_TEST"
+            android:noHistory="true" android:excludeFromRecents="true"
+            android:allowTaskReparenting="false" android:exported="true"/>
+    </application>
+</manifest>

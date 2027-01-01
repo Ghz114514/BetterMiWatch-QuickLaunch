@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">快捷启动</string>
+    <string name="panel_label">快捷启动选择器</string>
+    <string name="settings_title">快捷启动设置</string>
+</resources>
