@@ -14,7 +14,7 @@
 
 ## 下载与选择
 
-最近公开发行：[v0.3.8-beta](https://github.com/Ghz114514/BetterMiWatch/releases/tag/v0.3.8-beta)。本仓库当前源码为 **0.3.9**。
+[下载 1.0.0（公开测试版）](https://github.com/Ghz114514/BetterMiWatch-QuickLaunch/releases)。旧版 [v0.3.8-beta](https://github.com/Ghz114514/BetterMiWatch/releases/tag/v0.3.8-beta) 保留在原仓库。
 
 | 版本 | 适合 |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 同一块手表只安装一个变体。配合 [BetterMiWatch 管理器](https://github.com/Ghz114514/BetterMiWatch) 时建议使用普通 A/Q，避免重复设置入口。自行构建的 APK 可能与原发行包签名不同。
 
-0.3.9 加入面板长按进入设置的开关；设置入口的恢复机制仍保留。
+1.0.0 加入面板长按进入设置的开关；设置入口的恢复机制仍保留。
 
 ## 构建与开发
 

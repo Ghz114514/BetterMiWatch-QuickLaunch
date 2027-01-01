@@ -13,8 +13,8 @@ android {
         minSdk = 30
         targetSdk = 35
         // Both flavors and the local rollback builds use the same upgrade slot.
-        versionCode = 13
-        versionName = "0.3.9"
+        versionCode = 14
+        versionName = "1.0.0"
     }
 
     // The two test APKs update one another. A different applicationId would
