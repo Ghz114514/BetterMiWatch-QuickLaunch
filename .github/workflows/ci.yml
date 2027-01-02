@@ -1,0 +1,56 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Prepare verified compile-only API
+        shell: pwsh
+        run: ./Prepare-Native.ps1
+      - name: Test and build A/Q APKs
+        run: >-
+          bash ./gradlew --no-daemon
+          :domain:test :quicklaunch:testStandaloneDebugUnitTest :quicklaunch:testProbeDebugUnitTest
+          :quicklaunch:assembleStandaloneBeta :quicklaunch:assembleProbeBeta
+          :quicklaunch:lintVitalStandaloneBeta :quicklaunch:lintVitalProbeBeta
+      - name: Verify and collect APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-apks
+          cp quicklaunch/build/outputs/apk/standalone/beta/*.apk ci-apks/BetterMiWatch-QuickLaunch-q.apk
+          cp quicklaunch/build/outputs/apk/probe/beta/*.apk ci-apks/BetterMiWatch-QuickLaunch-a.apk
+          for apk in ci-apks/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          done
+          (cd ci-apks && sha256sum *.apk > SHA256SUMS.txt)
+      - name: Upload test-signed APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterMiWatch-QuickLaunch-${{ github.sha }}
+          path: ci-apks/
+          if-no-files-found: error
+          retention-days: 14
